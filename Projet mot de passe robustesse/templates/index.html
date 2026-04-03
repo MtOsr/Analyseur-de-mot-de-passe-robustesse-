@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Analyseur de mot de passe</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 50px;
+}
+
+h1 { color: #38bdf8; }
+
+input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: #38bdf8;
+    border: none;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 30px;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.barre {
+    height: 10px;
+    border-radius: 5px;
+}
+
+.faible { background: red; width: 20%; }
+.moyen { background: orange; width: 50%; }
+.fort { background: green; width: 80%; }
+.tresfort { background: lime; width: 100%; }
+</style>
+</head>
+
+<body>
+
+<h1>🔐 Analyseur de mot de passe</h1>
+
+<p><a href="/conseils">📘 Conseils sécurité</a></p>
+
+<form method="POST">
+    <input type="password" name="password">
+    <button type="submit">Tester</button>
+</form>
+
+{% if resultat %}
+<div class="result">
+    <p>Score : {{ resultat.score }}/10</p>
+    <p>Niveau : {{ resultat.niveau }}</p>
+    <p>Temps : {{ resultat.temps }}</p>
+
+    <div class="barre 
+    {% if resultat.score <= 3 %}faible
+    {% elif resultat.score <= 6 %}moyen
+    {% elif resultat.score <= 8 %}fort
+    {% else %}tresfort
+    {% endif %}">
+    </div>
+
+    <ul>
+        {% for m in resultat.messages %}
+        <li>{{ m }}</li>
+        {% endfor %}
+    </ul>
+
+    <ul>
+        {% for c in resultat.conseils %}
+        <li>{{ c }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+</body>
+</html>

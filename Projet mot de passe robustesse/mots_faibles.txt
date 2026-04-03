@@ -1,0 +1,11 @@
+password
+123456
+azerty
+qwerty
+admin
+alex
+marie
+lucas
+lea
+paris
+football
